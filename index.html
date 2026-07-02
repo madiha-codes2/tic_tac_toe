@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Tic Tac Toe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <section id="menuScreen" class="screen active">
+            <div class="game-card">
+                <h1 class="title-main">Tic Tac Toe</h1>
+                <button class="btn btn-primary" onclick="initGame('pvp')">🎮 Player vs Player</button>
+                <button class="btn btn-primary" onclick="initGame('ai')">🤖 Player vs Computer</button>
+                <button class="btn btn-secondary" onclick="navigate('howToScreen')">📖 How To Play</button>
+
+                <div class="creator-footer">
+                    Made by <span>Madiha</span>
+                </div>
+            
+            </div>
+        </section>
+
+        <section id="howToScreen" class="screen">
+            <div class="game-card">
+                <h2 class="title-sub">How To Play</h2>
+                <div class="rules-list">
+                    <div class="rule-item">
+                        <span class="rule-emoji">1️⃣</span>
+                        <p>Players alternate turns placing X and O on the grid array.</p>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-emoji">2️⃣</span>
+                        <p>Get 3 matching marks in a sequence row, column, or diagonal line to win.</p>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-emoji">🤝</span>
+                        <p>If all 9 spaces fill up without a sequence pattern, it results in a Draw.</p>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-emoji">🤖</span>
+                        <p>Computer Mode calculates strategic block patterns and winning paths.</p>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" onclick="navigate('menuScreen')">← Back To Menu</button>
+            </div>
+        </section>
+
+        <section id="gameScreen" class="screen">
+            <div class="game-card">
+                <div class="header-row">
+                    <button class="btn-icon" onclick="navigate('menuScreen')">← Menu</button>
+                    <h2 class="title-sub" style="font-size: 1.5em;">Tic Tac Toe</h2>
+                </div>
+
+                <div class="scoreboard">
+                    <div class="score-box"><span>Player X</span><h3 id="xScoreEl">0</h3></div>
+                    <div class="score-box"><span>Player O</span><h3 id="oScoreEl">0</h3></div>
+                </div>
+
+                <div class="turn-wrapper">
+                    <div id="indX" class="turn-indicator active">X</div>
+                    <div id="indO" class="turn-indicator">O</div>
+                </div>
+
+                <div id="statusText" class="status-msg">Player X's Turn</div>
+
+                <div class="board-grid">
+                    <div class="cell" data-cell-idx="0"></div>
+                    <div class="cell" data-cell-idx="1"></div>
+                    <div class="cell" data-cell-idx="2"></div>
+                    <div class="cell" data-cell-idx="3"></div>
+                    <div class="cell" data-cell-idx="4"></div>
+                    <div class="cell" data-cell-idx="5"></div>
+                    <div class="cell" data-cell-idx="6"></div>
+                    <div class="cell" data-cell-idx="7"></div>
+                    <div class="cell" data-cell-idx="8"></div>
+                </div>
+
+                <div class="action-footer">
+                    <button class="btn btn-primary" onclick="resetBoard()">🔄 Play Again</button>
+                    <button class="btn btn-secondary" onclick="resetScores()">🗑 Reset Score</button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
